@@ -3,7 +3,7 @@ import axios from 'axios';
 export default async function handler(req, res) {
     // --- 1. Cấu hình CORS ---
     res.setHeader('Access-Control-Allow-Credentials', true);
-    res.setHeader('Access-Control-Allow-Origin', '*'); 
+    res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
     res.setHeader(
         'Access-Control-Allow-Headers',
@@ -18,16 +18,15 @@ export default async function handler(req, res) {
     const TENANT_ID = process.env.TENANT_ID;
     const CLIENT_ID = process.env.CLIENT_ID;
     const CLIENT_SECRET = process.env.CLIENT_SECRET;
-    
-    // URL Dataverse của ông (Ví dụ: https://org12345.crm5.dynamics.com)
-    // Tốt nhất là ông thêm biến DATAVERSE_URL vào Vercel Settings luôn
-    const DATAVERSE_URL = process.env.DATAVERSE_URL || 'https://CHÈN_URL_CỦA_ÔNG_VÀO_ĐÂY.crm5.dynamics.com';
-    
-    const SCOPE = `${DATAVERSE_URL}/.default`; 
+
+    // URL Dataverse
+    const DATAVERSE_URL = process.env.DATAVERSE_URL;
+
+    const SCOPE = `${DATAVERSE_URL}/.default`;
     const MS_TOKEN_URL = `https://login.microsoftonline.com/${TENANT_ID}/oauth2/v2.0/token`;
 
     if (req.method !== 'POST') {
-        return res.status(405).json({ error: 'Dùng POST đi ông giáo ơi!' });
+        return res.status(405).json({ error: 'Method not allowed. Use POST.' });
     }
 
     try {
